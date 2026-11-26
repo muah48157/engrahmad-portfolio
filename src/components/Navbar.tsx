@@ -115,7 +115,7 @@ export default function Navbar() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 border-b transition-colors duration-300",
+          "fixed inset-x-0 top-0 z-50 w-full border-b transition-colors duration-300",
           scrolled || open
             ? "border-border bg-background/90 backdrop-blur-md"
             : "border-transparent bg-background/0",
