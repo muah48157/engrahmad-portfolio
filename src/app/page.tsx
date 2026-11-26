@@ -1,33 +1,41 @@
+import Hero from "@/components/Hero";
+import ProofMetrics from "@/components/ProofMetrics";
+import Projects from "@/components/Projects";
+import About from "@/components/About";
+import Experience from "@/components/Experience";
+import Skills from "@/components/Skills";
+import AdditionalProjects from "@/components/AdditionalProjects";
 import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
-import Experience from "@/components/Experience";
-import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
-import ProofMetrics from "@/components/ProofMetrics";
-import Skills from "@/components/Skills";
 
 export default function Home() {
   return (
     <main id="main-content">
-      {/* 1. Hero: 3-Second Legibility & Core Stack */}
+      {/* 1. Hero: Value Proposition & Interactive Architecture Visual */}
       <Hero />
 
-      {/* 2. Impact / Proof Metrics */}
+      {/* 2. Proof Metrics: Quantitative Track Record */}
       <ProofMetrics />
 
-      {/* 3. Featured Projects: Complete Story & Architecture Core */}
+      {/* 3. Featured Mobile Projects: 5 Production Flutter Applications */}
       <Projects />
 
-      {/* 4. Experience: Engineering Leadership & Delivery */}
+      {/* 4. About: Engineering Philosophy & Technical Background */}
+      <About />
+
+      {/* 5. Professional Experience: Employment Timeline & Deliveries */}
       <Experience />
 
-      {/* 5. Engineering Capabilities */}
+      {/* 6. Technical Skills: 8 Product-Centric Capability Domains */}
       <Skills />
 
-      {/* 6. Recognition & Milestones: De-duplicated Achievements */}
+      {/* 7. Additional Engineering Projects: Systems & Desktop Applications */}
+      <AdditionalProjects />
+
+      {/* 8. Education, Certifications & Recognition: Formal Credentials */}
       <Achievements />
 
-      {/* 7. Contact & Remote Availability */}
+      {/* 9. Contact: Channels, Copy Email & Remote Availability */}
       <Contact />
     </main>
   );

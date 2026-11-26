@@ -115,16 +115,16 @@ export const projects: ProjectItem[] = [
     title: "MRCP Syndrome",
     category: "Medical Learning & Course Commerce Platform",
     summary:
-      "A production medical learning application supporting course commerce, protected content delivery, and platform-specific purchase flows across Android and iOS.",
+      "A production medical learning application supporting course commerce, protected content delivery, and platform-specific purchase flows across Android and iOS with self-managed HLS video delivery.",
     ownership:
       "Built the Flutter application from scratch through deployment and personally managed its Google Play and Apple App Store releases.",
     highlights: [
       "Implemented Stripe PaymentSheet on Android and Apple IAP with StoreKit on iOS, connected to course access and ownership flows.",
-      "Integrated VdoCipher-protected video, PDF learning workflows, and biometric and session safeguards.",
-      "Currently engineering the migration toward Hetzner-hosted, self-managed HLS infrastructure.",
+      "Integrated protected video streaming, PDF learning workflows, and biometric and session safeguards.",
+      "Completed video delivery migration from third-party hosting to self-managed, Hetzner-hosted HLS infrastructure to optimize operating costs.",
     ],
-    technologies: ["Flutter", "Dart", "BLoC/Cubit", "Dio", "Stripe", "StoreKit", "VdoCipher"],
-    status: "Production app · Migration in progress",
+    technologies: ["Flutter", "Dart", "BLoC/Cubit", "Dio", "Stripe", "StoreKit", "VdoCipher", "HLS"],
+    status: "Production app · Hetzner HLS video migration completed",
     visual: "course",
     visualLabel: "Secure course delivery",
     platform: "mobile",
@@ -190,8 +190,9 @@ export const projects: ProjectItem[] = [
     caseStudyPath: "/projects/mrcp-syndrome",
     links: {
       playStore: "https://play.google.com/store/apps/details?id=com.mrcpsyndrome.app",
+      appStore: "https://apps.apple.com/us/app/mrcp-syndrome/id6752948411",
       demo: "https://www.mrcpsyndrome.co.uk",
-      label: "Google Play & Web Platform",
+      label: "Google Play, App Store & Web Platform",
     },
     caseStudy: {
       challenge:
@@ -207,13 +208,13 @@ export const projects: ProjectItem[] = [
         "Connected authenticated PDF learning workflows with biometric safeguards and secure token validation.",
       ],
       performance: [
-        "Currently engineering migration from third-party video hosting to self-managed HLS streaming infrastructure on Hetzner to reduce operating costs.",
+        "Completed migration from third-party video hosting to self-managed HLS streaming infrastructure on Hetzner to reduce operating costs.",
         "Optimized media caching and course asset prefetching for bandwidth-conscious medical students.",
       ],
       outcomes: [
         "Built the Flutter client from zero through production release on both Google Play and Apple App Store.",
         "Personally managed end-to-end app store review compliance for both Android and iOS ecosystems.",
-        "Active production product with ongoing video infrastructure enhancements.",
+        "Active production product with self-managed HLS video infrastructure.",
       ],
     },
   },
@@ -334,11 +335,11 @@ export const projects: ProjectItem[] = [
     title: "KAIMS University Management System",
     category: "University Management Platform",
     summary:
-      "A mobile academic platform for student and teacher workflows, backed by purpose-built APIs and real-time communication.",
+      "A mobile academic platform for student and teacher workflows, backed by purpose-built mobile APIs and real-time communication as part of a comprehensive university management system.",
     ownership:
-      "Led a four-person team delivering the Flutter app and built its mobile-facing APIs; the wider web and backend platform was developed collaboratively.",
+      "Developed the Flutter mobile application and its supporting mobile-facing APIs; the wider web platform was developed collaboratively by the team.",
     highlights: [
-      "Delivered attendance, assignments, quizzes, marks, course materials, and student and teacher workflows.",
+      "Delivered student and teacher mobile workflows for attendance, assignments, quizzes, marks, and course materials.",
       "Built the app-facing Node.js, Express, MongoDB, and Mongoose APIs with JWT bearer authentication.",
       "Implemented real-time Socket.IO chat plus file upload, download, PDF, and local notification workflows.",
     ],
@@ -408,15 +409,16 @@ export const projects: ProjectItem[] = [
     isFeatured: true,
     caseStudyPath: "/projects/kaims",
     links: {
+      playStore: "https://play.google.com/store/apps/details?id=com.bb.umskaims&pcampaignid=web_share",
       label: "Google Play Release",
     },
     caseStudy: {
       challenge:
-        "Coordinate and build a comprehensive university management ecosystem spanning student attendance, course assignments, grading, academic schedules, and real-time student-teacher messaging across web and mobile.",
+        "Build a comprehensive university management mobile client and APIs spanning student attendance, course assignments, grading, academic schedules, and real-time student-teacher messaging.",
       architecture: [
-        "Led a four-member engineering team delivering the Flutter mobile client.",
-        "Implemented GetX state and dependency management for rapid responsive module delivery.",
-        "Standardized mobile codebase architecture and Git workflows across team members.",
+        "Built the Flutter mobile client utilizing GetX state and dependency management for responsive academic module delivery.",
+        "Implemented clean separation of UI components, controllers, and service layers.",
+        "Standardized mobile API communication models and offline error handling.",
       ],
       backendBoundary: [
         "Personally engineered the mobile-facing backend APIs using Node.js, Express, MongoDB, and Mongoose.",
@@ -430,24 +432,24 @@ export const projects: ProjectItem[] = [
       outcomes: [
         "Successfully launched mobile application to Google Play.",
         "Streamlined day-to-day academic workflows, assignments, and attendance for university stakeholders.",
-        "Demonstrated cross-discipline execution across frontend mobile leadership and backend API engineering.",
+        "Demonstrated cross-discipline execution across frontend mobile delivery and backend API engineering.",
       ],
     },
   },
   {
     id: "clinnote-ai",
     title: "ClinNote AI",
-    category: "Medical Transcription & Clinical Reporting Software",
+    category: "Additional Desktop Engineering Project · Medical Transcription & Reporting Software",
     summary:
-      "A cross-language desktop product for capturing clinical audio, transcribing it locally, and producing structured medical reports.",
+      "An additional desktop engineering project built with Tauri, Rust, and JavaScript for capturing clinical audio, transcribing it with local Whisper models, and producing structured medical reports.",
     ownership:
-      "Engineered the product end to end across its desktop interface, native audio layer, transcription pipeline, and supporting services.",
+      "Engineered the desktop software across its UI, native Windows WASAPI audio layer, local Whisper transcription pipeline, and Firestore synchronization.",
     highlights: [
-      "Integrated Tauri, Rust, Python, Firestore, and OpenAI services into a cohesive Windows desktop workflow.",
+      "Integrated Tauri, Rust, JavaScript, Firestore, and supporting Python audio tooling into a cohesive Windows desktop workflow with local Whisper transcription and OpenAI-generated clinical reports.",
       "Implemented microphone and system-audio capture with Windows WASAPI and local Whisper transcription.",
       "Built patient, clinic, report-template, permission, and password-reset workflows for software now used by the client.",
     ],
-    technologies: ["Tauri", "TypeScript", "Rust", "Python", "WASAPI", "Whisper", "Firestore"],
+    technologies: ["Tauri", "JavaScript", "Rust", "WASAPI", "Whisper", "Firestore", "OpenAI"],
     status: "Client-used product",
     visual: "clinical",
     visualLabel: "Audio to clinical report",
@@ -519,7 +521,7 @@ export const projects: ProjectItem[] = [
       challenge:
         "Build a high-reliability desktop clinical recording and transcription solution that captures clean multi-channel audio, executes local AI speech-to-text without cloud latency, and generates structured medical documentation.",
       architecture: [
-        "Architected using Tauri desktop runtime with a TypeScript frontend and high-performance native Rust core.",
+        "Architected using the Tauri desktop runtime with a JavaScript frontend and high-performance native Rust core.",
         "Implemented cross-language inter-process communication (IPC) bridging the UI with native audio pipelines.",
         "Engineered patient records, clinic management, and customizable clinical report templates.",
       ],
@@ -535,7 +537,7 @@ export const projects: ProjectItem[] = [
       outcomes: [
         "Delivered end-to-end desktop software currently deployed and used by the healthcare client.",
         "Eliminated transcription delays and streamlined clinical SOAP note documentation.",
-        "Showcases systems-level engineering breadth across Rust, Python, Tauri, and native audio APIs.",
+        "Showcases systems-level engineering breadth across Rust, Tauri, local AI transcription, and native audio APIs.",
       ],
     },
   },
@@ -608,9 +610,34 @@ export const projects: ProjectItem[] = [
         height: 726,
       },
     ],
-    isFeatured: false,
+    isFeatured: true,
+    caseStudyPath: "/projects/dys-diyosa",
     links: {
+      playStore: "https://play.google.com/store/apps/details?id=com.bb.diyosaradio.paid&pcampaignid=web_share",
       label: "Google Play Release",
+    },
+    caseStudy: {
+      challenge:
+        "Build a cross-platform mobile lifestyle commerce and media streaming application integrating WooCommerce catalog syncing, custom PHP APIs, and Square In-App Payments checkout.",
+      architecture: [
+        "Engineered using Flutter and Dart with BLoC for predictable state flow across shopping, cart, and streaming modules.",
+        "Designed clean separation between media playback controllers and commerce checkout state.",
+        "Implemented responsive layouts adapted for diverse Android device dimensions.",
+      ],
+      backendBoundary: [
+        "Built and integrated custom PHP REST APIs connecting WooCommerce products, inventory, and order endpoints.",
+        "Implemented Square In-App Payments SDK for secure mobile checkout processing.",
+        "Integrated authenticated media feeds and streaming administration workflows.",
+      ],
+      performance: [
+        "Optimized image caching and lazy catalog loading for bandwidth-constrained mobile users.",
+        "Engineered smooth video playback handling with active memory release on view transitions.",
+      ],
+      outcomes: [
+        "Successfully published mobile application to Google Play.",
+        "Seamless mobile shopping and media experience powered by Square and WooCommerce.",
+        "Demonstrated full-lifecycle delivery across Flutter client development and backend PHP APIs.",
+      ],
     },
   },
   {
@@ -689,12 +716,42 @@ export const projects: ProjectItem[] = [
         height: 1600,
       },
     ],
-    isFeatured: false,
+    isFeatured: true,
+    caseStudyPath: "/projects/quick-invoices",
     links: {
+      playStore: "https://play.google.com/store/apps/details?id=com.easyinvoice.quickestimate.generator.professional.billapp&pcampaignid=web_share",
       label: "Google Play Release",
+    },
+    caseStudy: {
+      challenge:
+        "Develop a mobile invoicing and billing application for small-business operators requiring real-time balance calculations, client management, cloud-synchronized records, and dynamic on-device PDF generation.",
+      architecture: [
+        "Architected with Flutter and BLoC/Cubit for instantaneous tax, discount, and balance calculations.",
+        "Engineered modular repository layer isolating local state from cloud persistence.",
+      ],
+      backendBoundary: [
+        "Integrated Firebase Authentication for secure multi-tenant user access.",
+        "Connected Cloud Firestore for synchronized invoices, client records, and item catalogs.",
+        "Built on-device dynamic PDF generation pipeline with standard platform sharing intents.",
+      ],
+      performance: [
+        "Optimized local PDF generation for rapid rendering without UI thread blocking.",
+        "Structured Firestore query caching to minimize mobile network payload sizes.",
+      ],
+      outcomes: [
+        "Successfully built and published the application to Google Play.",
+        "Streamlined day-to-day invoicing, partial payments, and balance tracking for small business workflows.",
+        "Reliable cross-device sync and one-tap invoice PDF generation and sharing.",
+      ],
     },
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.isFeatured);
-export const additionalProjects = projects.filter((p) => !p.isFeatured);
+export const mobileProjects = projects.filter((p) => p.platform === "mobile");
+export const additionalEngineeringProjects = projects.filter(
+  (p) => p.platform === "desktop" || p.id === "clinnote-ai"
+);
+
+// Backward-compatible aliases
+export const featuredProjects = projects;
+export const additionalProjects = additionalEngineeringProjects;

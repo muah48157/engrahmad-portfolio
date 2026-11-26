@@ -1,15 +1,7 @@
 import { Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './portfolio/brand-icons'
 import { Container } from './portfolio/primitives'
-
-const profile = {
-  name: 'Muhammad Ahmad',
-  title: 'Flutter Developer / Mobile Software Engineer',
-  initials: 'MA',
-  email: 'muah48157@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/muhammad-ahmad5556/',
-  github: 'https://github.com/muah48157',
-}
+import { profile } from '@/data/contact'
 
 export default function Footer() {
   const socials = [

@@ -10,7 +10,9 @@ export type ExperienceProject = {
 export type ExperienceEntry = {
   company: string;
   role: string;
+  employmentType?: string;
   dates: string;
+  location: string;
   summary: string;
   responsibilities: string[];
   capabilities: string[];
@@ -21,22 +23,27 @@ export const experience: ExperienceEntry[] = [
   {
     company: "Bulk Bytes",
     role: "Flutter Developer",
-    dates: "Jan 2024 – Present",
+    employmentType: "Full-time",
+    dates: "January 2024 – Present",
+    location: "Multan, Pakistan",
     summary:
-      "Engineering production Flutter applications across Android and iOS, leading client architecture, third-party integrations, dual app-store release management, and performance optimization.",
+      "Engineering production Android and iOS mobile applications with Flutter, implementing clean architecture, managing dual app-store publishing lifecycles, and developing supporting mobile-facing backend APIs.",
     responsibilities: [
-      "Standardizing Flutter architecture and BLoC state management conventions across client applications.",
-      "Personally managing Google Play Console and Apple App Store Connect release lifecycles and store compliance.",
-      "Collaborating on backend API contracts, payment integrations, and real-time streaming infrastructure.",
-      "Driving performance optimization, offline caching with SQLite, and mobile data consumption reduction.",
+      "Develop and maintain production Android and iOS applications.",
+      "Implement BLoC/Cubit, GetX and Clean Architecture.",
+      "Integrate REST APIs, authentication, Firebase, Supabase and local persistence.",
+      "Implement Google Play Billing, Apple In-App Purchase, Stripe and Square payments.",
+      "Develop GPS tracking, maps and real-time location features.",
+      "Develop supporting mobile APIs using Node.js, Express.js, MongoDB and PHP.",
+      "Manage app publishing, debugging, performance optimization and production maintenance.",
     ],
     capabilities: [
-      "Mobile architecture & delivery",
-      "REST APIs & backend support",
-      "Payments, maps & GPS",
-      "Firebase, Supabase & local data",
-      "Media & document workflows",
-      "Store release & maintenance",
+      "Android & iOS Production Delivery",
+      "BLoC/Cubit & Clean Architecture",
+      "REST APIs & Mobile Backend Support",
+      "In-App Purchases & Payments",
+      "GPS Tracking & Live Maps",
+      "Play Console & App Store Connect Releases",
     ],
     projects: [
       {
@@ -46,10 +53,10 @@ export const experience: ExperienceEntry[] = [
         highlights: [
           "Architected the Flutter client and personally managed dual releases on Google Play and Apple App Store.",
           "Integrated Stripe on Android and Apple In-App Purchase with StoreKit on iOS for course commerce.",
-          "Engineered biometric safeguards, protected video streaming, and ongoing migration to self-hosted Hetzner HLS infrastructure.",
+          "Engineered biometric safeguards, protected video streaming, and completed migration to self-hosted Hetzner HLS infrastructure.",
         ],
-        stack: ["Flutter", "BLoC/Cubit", "Dio", "Stripe", "StoreKit", "VdoCipher"],
-        status: "Production app · Active migration",
+        stack: ["Flutter", "BLoC/Cubit", "Dio", "Stripe", "StoreKit", "VdoCipher", "HLS"],
+        status: "Production app · Hetzner HLS video migration completed",
       },
       {
         name: "U-Track Lite",
@@ -89,5 +96,26 @@ export const experience: ExperienceEntry[] = [
         status: "Google Play release",
       },
     ],
+  },
+  {
+    company: "Techtrech",
+    role: "SEO Specialist",
+    employmentType: "Full-time",
+    dates: "January 2023 – December 2023",
+    location: "Multan, Pakistan",
+    summary:
+      "Executed search engine optimization, technical website audits, WordPress optimization, keyword research, and organic search visibility improvements.",
+    responsibilities: [
+      "Conducted comprehensive search engine optimization and technical website audits.",
+      "Executed WordPress performance optimization, structural adjustments, and schema markup.",
+      "Performed in-depth keyword research, competitor analysis, and website visibility improvements.",
+    ],
+    capabilities: [
+      "Technical SEO & Audits",
+      "WordPress Optimization",
+      "Keyword Research & Strategy",
+      "Search Visibility Analysis",
+    ],
+    projects: [],
   },
 ];

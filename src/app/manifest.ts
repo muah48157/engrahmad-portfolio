@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { profile } from "@/data/contact";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Muhammad Ahmad",
-    short_name: "Muhammad Ahmad",
-    description:
-      "Production-focused Flutter Developer and Mobile Software Engineer building cross-platform mobile applications with Flutter, Dart, BLoC/Cubit, REST APIs, Firebase, Supabase, and dual app-store deployment.",
+    name: profile.name,
+    short_name: profile.name,
+    description: profile.summary,
     start_url: "/",
     display: "standalone",
     background_color: "#070b12",

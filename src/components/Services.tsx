@@ -1,7 +1,6 @@
 import { Smartphone, Layers, Code2 } from 'lucide-react'
 import { Container, SectionHeading } from './portfolio/primitives'
 import { Reveal } from './portfolio/reveal'
-import { cn } from '@/lib/utils'
 
 const services = [
   {
@@ -39,10 +38,10 @@ export default function Services() {
                 <div className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-surface border border-border shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
                   <service.icon className="size-6 transition-colors text-primary group-hover:text-primary-foreground" />
                 </div>
-                
+
                 <h3 className="mb-3 text-xl font-bold tracking-tight text-foreground">{service.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{service.description}</p>
-                
+
                 {/* Decorative glowing gradient effect on hover */}
                 <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-3xl group-hover:opacity-100" aria-hidden="true" />
               </div>

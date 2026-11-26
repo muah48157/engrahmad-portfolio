@@ -1,107 +1,122 @@
-import { Check } from 'lucide-react'
+import Link from 'next/link'
+import { Check, ArrowUpRight } from 'lucide-react'
 import { experience } from '@/data/experience'
 import { Container, SectionHeading, Tag } from './portfolio/primitives'
+import { Reveal } from './portfolio/reveal'
+
 export default function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="border-t border-border bg-surface py-12 sm:py-16">
+    <section id="experience" aria-labelledby="experience-title" className="border-t border-border bg-background py-16 sm:py-24">
       <Container>
         <SectionHeading
           id="experience-title"
-          eyebrow="Experience"
-          title="Where I ship production software"
-          description="Ownership across architecture, integration and release — not just screens."
+          eyebrow="Work Experience"
+          title="Professional Employment Timeline"
+          description="Track record of engineering and publishing commercial software across Android, iOS, and supporting web technologies."
         />
 
-        <div className="mt-8">
-          <ol className="relative flex flex-col gap-8">
-            {experience.map((entry) => {
-              const groups = [
-                { title: 'Core Engineering Scope', items: entry.responsibilities },
-                { title: 'Engineering Domains', items: entry.capabilities },
-                { title: 'Key Products Delivered', items: entry.projects.map(p => p.name) },
-              ];
+        <div className="mt-12 relative border-l-2 border-border ml-3 sm:ml-6 space-y-12">
+          {experience.map((entry, idx) => {
+            const isCurrent = entry.dates.includes('Present')
+            return (
+              <div key={entry.company} className="relative pl-6 sm:pl-10">
+                {/* Timeline node */}
+                <div className="absolute -left-[9px] top-1.5 flex items-center justify-center">
+                  {isCurrent ? (
+                    <span className="relative flex size-4 items-center justify-center">
+                      <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/40 motion-reduce:animate-none" />
+                      <span className="relative inline-flex size-3.5 rounded-full border-2 border-background bg-primary" />
+                    </span>
+                  ) : (
+                    <span className="size-3.5 rounded-full border-2 border-background bg-muted-foreground/60" />
+                  )}
+                </div>
 
-              return (
-                <li key={entry.company} className="relative grid gap-6 rounded-3xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
-                  <div className="lg:border-r lg:border-border lg:pr-8">
-                    <div className="flex items-center gap-3">
-                      <span className="relative flex size-3">
-                        <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/40 motion-reduce:animate-none" />
-                        <span className="relative inline-flex size-3 rounded-full border-2 border-card bg-primary ring-1 ring-primary/30" />
+                <Reveal delay={idx * 100}>
+                  <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 transition-colors hover:border-primary/30">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-border/60 pb-5">
+                      <div>
+                        <div className="flex items-center gap-2.5 flex-wrap">
+                          <h3 className="text-xl font-bold tracking-tight text-foreground">{entry.role}</h3>
+                          <span className="text-primary font-semibold text-base sm:text-lg">@ {entry.company}</span>
+                          {entry.employmentType && (
+                            <span className="text-[11px] font-mono text-muted-foreground bg-surface px-2.5 py-0.5 rounded-full border border-border">
+                              {entry.employmentType}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 font-mono text-xs text-muted-foreground">{entry.location}</p>
+                      </div>
+
+                      <span className="font-mono text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full whitespace-nowrap self-start">
+                        {entry.dates}
                       </span>
-                      <span className="font-mono text-xs text-muted-foreground">{entry.dates}</span>
                     </div>
-                    <h3 className="mt-4 text-2xl font-semibold tracking-tight text-foreground">{entry.company}</h3>
-                    <p className="mt-1 text-sm font-medium text-primary">{entry.role}</p>
-                    <p className="mt-4 text-pretty text-sm leading-relaxed text-muted-foreground">{entry.summary}</p>
-                    <div className="mt-5 flex flex-wrap gap-1.5">
-                      {['Flutter', 'BLoC', 'APIs', 'Payments', 'Releases'].map((t) => (
-                        <Tag key={t}>{t}</Tag>
+
+                    <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      {entry.summary}
+                    </p>
+
+                    {/* Key Responsibilities */}
+                    <div className="mt-6">
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 font-semibold">
+                        Core Responsibilities
+                      </h4>
+                      <ul className="grid gap-2.5 sm:grid-cols-2">
+                        {entry.responsibilities.map((resp) => (
+                          <li key={resp} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                            <Check className="size-4 shrink-0 text-primary mt-0.5" aria-hidden="true" />
+                            <span>{resp}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Compact Associated Products Pills (Replaces redundant full cards!) */}
+                    {entry.projects.length > 0 && (
+                      <div className="mt-6 pt-5 border-t border-border/60">
+                        <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
+                          <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+                            Commercial Products Delivered
+                          </h4>
+                          <span className="text-[11px] font-mono text-muted-foreground">View details in Featured Work</span>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {entry.projects.map((p) => {
+                            const slug = p.name.toLowerCase().replace(/[\s/]+/g, '-')
+                            return (
+                              <Link
+                                key={p.name}
+                                href={`/projects/${slug === 'dys-diyosa' ? 'dys-diyosa' : slug === 'mrcp-syndrome' ? 'mrcp-syndrome' : slug === 'u-track-lite' ? 'u-track-lite' : 'quick-invoices'}`}
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-all hover:border-primary/40 hover:text-primary"
+                              >
+                                <span>{p.name}</span>
+                                {p.status && (
+                                  <span className="text-[10px] font-mono text-muted-foreground">
+                                    • {p.status.split('·')[0].trim()}
+                                  </span>
+                                )}
+                                <ArrowUpRight className="size-3 text-muted-foreground" aria-hidden="true" />
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Capabilities Tags */}
+                    <div className="mt-6 flex flex-wrap gap-1.5">
+                      {entry.capabilities.map((cap) => (
+                        <Tag key={cap} className="bg-surface text-[11px]">
+                          {cap}
+                        </Tag>
                       ))}
                     </div>
                   </div>
-
-                  <div className="grid gap-6 sm:grid-cols-3 sm:gap-5">
-                    {groups.map((group) => (
-                      <div key={group.title}>
-                        <h4 className="border-b border-border pb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                          {group.title}
-                        </h4>
-                        <ul className="mt-4 space-y-3">
-                          {group.items.map((item) => (
-                            <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground">
-                              <Check className="mt-1 size-3.5 shrink-0 text-primary" aria-hidden="true" />
-                              <span className="text-pretty">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Render the full project details below to preserve existing verified portfolio data */}
-                  <div className="lg:col-span-2 border-t border-border pt-6 mt-2">
-                     <h4 className="text-sm font-semibold mb-6 text-foreground">Delivered Products & Architecture</h4>
-                     <div className="grid gap-6 md:grid-cols-2">
-                        {entry.projects.map((project) => (
-                          <div key={project.name} className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5">
-                            <div className="flex items-center justify-between">
-                              <h5 className="font-medium text-foreground">{project.name}</h5>
-                              {project.status && (
-                                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono bg-background px-2 py-1 rounded-md border border-border">
-                                  {project.status}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-sm text-muted-foreground leading-relaxed">{project.summary}</p>
-                            
-                            {project.metric && (
-                              <p className="text-xs font-medium text-primary">{project.metric}</p>
-                            )}
-
-                            <ul className="mt-1 space-y-2">
-                              {project.highlights.map(h => (
-                                <li key={h} className="text-[13px] text-muted-foreground flex gap-2">
-                                  <span className="text-border mt-1 shrink-0">•</span>
-                                  <span>{h}</span>
-                                </li>
-                              ))}
-                            </ul>
-
-                            <div className="mt-auto pt-4 flex flex-wrap gap-1.5">
-                              {project.stack.map(s => (
-                                <Tag key={s} className="bg-background">{s}</Tag>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                     </div>
-                  </div>
-
-                </li>
-              );
-            })}
-          </ol>
+                </Reveal>
+              </div>
+            )
+          })}
         </div>
       </Container>
     </section>

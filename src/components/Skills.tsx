@@ -1,71 +1,100 @@
-import { CreditCard, Database, Layers, Rocket, Server, Smartphone } from 'lucide-react'
+import { Cpu, CreditCard, Database, Layers, MapPin, Rocket, Server, Smartphone } from 'lucide-react'
 import { skillGroups } from '@/data/skills'
 import { cn } from '@/lib/utils'
 import { Container, SectionHeading } from './portfolio/primitives'
 import { Reveal } from './portfolio/reveal'
 
 const icons: Record<string, React.ElementType> = {
-  'mobile-engineering': Smartphone,
+  'core-mobile': Smartphone,
   'architecture-state': Layers,
-  'backend-apis': Server,
-  'cloud-data': Database,
-  'payments-maps-media': CreditCard,
-  'delivery-tooling': Rocket,
+  'apis-backend': Server,
+  'cloud-persistence': Database,
+  'mobile-payments': CreditCard,
+  'maps-media': MapPin,
+  'deployment-tools': Rocket,
+  'additional-engineering': Cpu,
 }
+
+// Visual priority given to the 4 core pillars per requirements
+const priorityGroupIds = new Set(['core-mobile', 'architecture-state', 'apis-backend', 'mobile-payments'])
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="border-t border-border py-12 sm:py-16">
+    <section id="skills" aria-labelledby="skills-title" className="border-t border-border bg-surface/40 py-16 sm:py-24">
       <Container>
         <SectionHeading
           id="skills-title"
-          eyebrow="Engineering Capabilities"
-          title="The full stack behind a mobile product"
-          description="Grouped by what they enable — from the widget tree to the release pipeline. Every item here has shipped in production."
+          eyebrow="Technical Capabilities"
+          title="Skills & Production Tooling"
+          description="Organized by operational product domain — with primary focus on mobile engineering, scalable architecture, backend APIs, and in-app payment systems."
         />
 
-        <div className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group, i) => {
             const Icon = icons[group.id] || Smartphone
-            const isLead = i === 0
+            const isPriority = priorityGroupIds.has(group.id)
+
             return (
               <Reveal
                 key={group.id}
-                delay={(i % 3) * 60}
-                className={cn('h-full bg-card', isLead && 'sm:col-span-2 lg:col-span-1')}
+                delay={(i % 4) * 60}
+                className="h-full"
               >
                 <div
                   className={cn(
-                    'group flex h-full flex-col p-6 transition-colors duration-300 hover:bg-surface sm:p-7',
-                    isLead && 'bg-ink text-ink-foreground hover:bg-ink',
+                    'group flex h-full flex-col rounded-3xl border p-6 transition-all duration-300 hover:shadow-lg',
+                    isPriority
+                      ? 'border-primary/40 bg-card shadow-sm hover:border-primary'
+                      : 'border-border bg-card/80 hover:border-border hover:bg-card'
                   )}
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={cn(
-                        'flex size-10 items-center justify-center rounded-xl bg-accent text-primary transition-transform duration-300 group-hover:-translate-y-0.5',
-                        isLead && 'bg-white/10 text-ink-foreground',
+                        'flex size-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-translate-y-0.5',
+                        isPriority
+                          ? 'bg-primary/10 text-primary border border-primary/20'
+                          : 'bg-surface text-muted-foreground border border-border'
                       )}
                     >
                       <Icon className="size-[18px]" aria-hidden="true" />
                     </span>
-                    <span className={cn('font-mono text-[11px] text-muted-foreground', isLead && 'text-ink-foreground/60')}>
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
+
+                    {isPriority ? (
+                      <span className="font-mono text-[10px] font-semibold text-primary uppercase tracking-wider bg-primary/10 px-2 py-0.5 rounded-full">
+                        Core Focus
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                    )}
                   </div>
-                  <h3 className={cn('mt-6 text-base font-semibold text-foreground', isLead && 'text-ink-foreground')}>
+
+                  <h3 className="mt-5 text-sm font-bold tracking-tight text-foreground">
                     {group.title}
                   </h3>
-                  <p className={cn('mt-2 text-xs leading-relaxed text-muted-foreground', isLead && 'text-ink-foreground/70')}>
+
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground min-h-[2.5rem]">
                     {group.description}
                   </p>
-                  <ul className="mt-4 flex flex-col gap-1.5">
+
+                  <ul className="mt-4 flex flex-col gap-1.5 border-t border-border/60 pt-3">
                     {group.skills.map((s) => (
                       <li
                         key={s.name}
-                        className={cn('text-sm text-muted-foreground', isLead && 'text-ink-foreground/80')}
+                        className={cn(
+                          'text-xs flex items-center gap-2',
+                          s.featured ? 'text-foreground font-semibold' : 'text-muted-foreground'
+                        )}
                       >
-                        {s.name}
+                        <span
+                          className={cn(
+                            'size-1.5 rounded-full shrink-0',
+                            s.featured ? 'bg-primary' : 'bg-muted-foreground/30'
+                          )}
+                        />
+                        <span>{s.name}</span>
                       </li>
                     ))}
                   </ul>

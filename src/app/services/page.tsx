@@ -12,7 +12,7 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <main id="main-content" className="flex flex-col min-h-screen">
-      
+
       {/* Custom Mini-Hero for Services Landing Page */}
       <section className="relative overflow-hidden bg-background pt-24 pb-16 sm:pt-32 sm:pb-24">
         {/* Decorative Grid */}
@@ -24,14 +24,14 @@ export default function ServicesPage() {
             <Zap className="size-3.5" />
             Available for freelance contracts
           </div>
-          
+
           <h1 className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl max-w-3xl">
-            Let's build your next <br className="hidden sm:block" />
+            Let&apos;s build your next <br className="hidden sm:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-600">
               mobile product together
             </span>
           </h1>
-          
+
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
             Whether you need a brand new application built from scratch or an existing codebase scaled with Clean Architecture, I provide end-to-end Flutter engineering services.
           </p>

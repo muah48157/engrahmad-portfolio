@@ -20,11 +20,13 @@ export function PhoneFrame({
   alt,
   className,
   label = 'App screenshot',
+  eager = false,
 }: {
   src?: string
   alt: string
   className?: string
   label?: string
+  eager?: boolean
 }) {
   return (
     <div
@@ -35,7 +37,7 @@ export function PhoneFrame({
     >
       <div className="relative overflow-hidden rounded-[1.65rem] bg-card" style={{ aspectRatio: '9 / 19.5' }}>
         {src ? (
-          <Image src={src} alt={alt} fill sizes="(max-width: 768px) 45vw, 220px" className="object-cover object-top" />
+          <Image src={src} alt={alt} fill sizes="(max-width: 768px) 45vw, 220px" loading={eager ? 'eager' : 'lazy'} className="object-cover object-top" />
         ) : (
           <EmptySlot label={label} ratio="1080 × 2340" />
         )}
@@ -54,11 +56,13 @@ export function DesktopFrame({
   alt,
   className,
   title = 'ClinNote AI',
+  eager = false,
 }: {
   src?: string
   alt: string
   className?: string
   title?: string
+  eager?: boolean
 }) {
   return (
     <div
@@ -78,7 +82,7 @@ export function DesktopFrame({
       </div>
       <div className="relative aspect-[16/10]">
         {src ? (
-          <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 900px" className="object-cover object-top" />
+          <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 900px" loading={eager ? 'eager' : 'lazy'} className="object-cover object-top" />
         ) : (
           <EmptySlot label="Desktop screenshot" ratio="2560 × 1600" />
         )}

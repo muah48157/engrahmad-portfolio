@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import WebVitalsReporter from "@/components/WebVitalsReporter";
+import { profile } from "@/data/contact";
 import "./globals.css";
 
-const siteUrl = "https://engrahmad.com";
-const siteTitle = "Muhammad Ahmad | Flutter Developer & Mobile Software Engineer";
-const siteDescription =
-  "Production-focused Flutter Developer and Mobile Software Engineer building cross-platform mobile applications with Flutter, Dart, BLoC/Cubit, REST APIs, Firebase, Supabase, backend/API integration, and dual app-store deployment.";
+const siteUrl = profile.portfolio;
+const siteTitle = `${profile.name} | ${profile.title}`;
+const siteDescription = profile.summary;
 
 const themeScript = `(function(){var theme="light";try{var saved=localStorage.getItem("portfolio-theme");if(saved==="light"||saved==="dark")theme=saved}catch(error){}document.documentElement.setAttribute("data-theme",theme);document.documentElement.style.colorScheme=theme})()`;
 
@@ -78,15 +78,22 @@ export const metadata: Metadata = {
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Muhammad Ahmad",
-  jobTitle: "Flutter Developer & Mobile Software Engineer",
+  name: profile.name,
+  jobTitle: profile.title,
+  description: profile.summary,
   url: siteUrl,
   image: `${siteUrl}/og-image.jpg`,
-  email: "mailto:muah48157@gmail.com",
+  email: `mailto:${profile.email}`,
   sameAs: [
-    "https://www.linkedin.com/in/muhammad-ahmad5556/",
-    "https://github.com/muah48157",
+    profile.linkedin,
+    profile.github,
   ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Multan",
+    addressRegion: "Punjab",
+    addressCountry: "Pakistan",
+  },
   knowsAbout: [
     "Flutter",
     "Dart",
@@ -95,9 +102,12 @@ const personSchema = {
     "iOS Development",
     "BLoC",
     "Cubit",
+    "GetX",
+    "Clean Architecture",
     "REST APIs",
     "Firebase",
     "Supabase",
+    "SQLite",
   ],
   worksFor: {
     "@type": "Organization",
@@ -124,6 +134,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-full flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
+        >
+          Skip to content
+        </a>
         <WebVitalsReporter />
         <Navbar />
         {children}
