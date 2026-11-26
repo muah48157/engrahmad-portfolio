@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X, Download } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -64,55 +65,62 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
 
-    if (open) {
-      const focusableElements = Array.from(
-        mobileMenuRef.current?.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])',
-        ) ?? [],
-      );
-      focusableElements[0]?.focus();
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          setOpen(false);
-          menuButtonRef.current?.focus();
-          return;
-        }
+    const focusableElements = Array.from(
+      mobileMenuRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      ) ?? [],
+    );
+    focusableElements[0]?.focus();
 
-        if (event.key !== "Tab" || focusableElements.length === 0) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
 
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
+      if (event.key !== "Tab" || focusableElements.length === 0) return;
 
-        if (event.shiftKey && document.activeElement === firstElement) {
-          event.preventDefault();
-          lastElement.focus();
-        } else if (!event.shiftKey && document.activeElement === lastElement) {
-          event.preventDefault();
-          firstElement.focus();
-        }
-      };
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
 
-      window.addEventListener("keydown", handleKeyDown);
-      return () => {
-        window.removeEventListener("keydown", handleKeyDown);
-      };
-    }
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open]);
 
   const closeMenu = () => setOpen(false);
+  const closeMenuAndRestoreFocus = () => {
+    setOpen(false);
+    window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+  };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-colors duration-300",
-        scrolled || open
-          ? "border-border bg-background/90 backdrop-blur-md"
-          : "border-transparent bg-background/0",
-      )}
-    >
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-50 border-b transition-colors duration-300",
+          scrolled || open
+            ? "border-border bg-background/90 backdrop-blur-md"
+            : "border-transparent bg-background/0",
+        )}
+      >
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           href="/#main-content"
@@ -165,7 +173,10 @@ export default function Navbar() {
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              if (open) closeMenuAndRestoreFocus();
+              else setOpen(true);
+            }}
             aria-expanded={open}
             aria-controls="mobile-nav"
             className="flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-surface lg:hidden"
@@ -182,12 +193,24 @@ export default function Navbar() {
         </div>
       </Container>
 
-      {open && (
-        <div
-          id="mobile-nav"
-          ref={mobileMenuRef}
-          className="fixed inset-x-0 top-16 bottom-0 z-[100] overflow-y-auto border-t border-border bg-background lg:hidden"
-        >
+      </header>
+
+      {open && createPortal(
+        <div className="fixed inset-x-0 top-16 bottom-0 z-40 w-screen lg:hidden">
+          <div
+            aria-hidden="true"
+            data-mobile-nav-backdrop
+            className="absolute inset-0 bg-foreground/20 backdrop-blur-sm"
+            onClick={closeMenuAndRestoreFocus}
+          />
+          <div
+            id="mobile-nav"
+            ref={mobileMenuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="absolute inset-y-0 right-0 left-4 overflow-y-auto border-l border-t border-border bg-background shadow-2xl sm:left-auto sm:w-[28rem]"
+          >
           <Container className="flex h-full flex-col py-6">
             <nav aria-label="Mobile">
               <ul className="flex flex-col">
@@ -242,8 +265,10 @@ export default function Navbar() {
               </a>
             </div>
           </Container>
-        </div>
+          </div>
+        </div>,
+        document.body,
       )}
-    </header>
+    </>
   );
 }
